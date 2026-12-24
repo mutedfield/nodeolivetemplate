@@ -54,3 +54,33 @@ void compute_centered_hexagonal_number() {
     for (int r = 1; r <= rings; ++r) cells += 6 * r;
     (void)cells;
 }
+
+void simplify_path_segments_stack() {
+    std::string path = "/home//foo/./bar/../baz/";
+    std::vector<std::string> dirs;
+    std::size_t i = 1;
+    while (i <= path.size()) {
+        std::size_t j = path.find('/', i);
+        if (j == std::string::npos) j = path.size();
+        std::string seg = path.substr(i, j - i);
+        if (seg == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!seg.empty() && seg != ".") dirs.push_back(seg);
+        i = j + 1;
+    }
+    std::string simple;
+    for (const auto& d : dirs) simple += "/" + d;
+    if (simple.empty()) simple = "/";
+    (void)simple;
+}
+
+void find_minimum_jumps_to_end() {
+    std::vector<int> nums = {2, 3, 1, 1, 4, 2, 1, 1, 3};
+    int n = static_cast<int>(nums.size());
+    int jumps = 0, current_end = 0, farthest = 0;
+    for (int i = 0; i < n - 1; ++i) {
+        if (i + nums[i] > farthest) farthest = i + nums[i];
+        if (i == current_end) { jumps++; current_end = farthest; }
+    }
+    int result = current_end >= n - 1 ? jumps : -1;
+    (void)result;
+}
