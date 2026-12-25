@@ -11,8 +11,6 @@ static void run_ops() {
     compute_cumulative_distribution();
     compute_centered_hexagonal_number();
     simplify_path_segments_stack();
-    run_stack_virtual_machine();
-    find_minimum_jumps_to_end();
 }
 
 int main() {
