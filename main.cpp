@@ -8,11 +8,9 @@ extern "C" void amber_grove();
 
 static void run_ops() {
     compute_all_pairs_floyd();
-    run_stack_virtual_machine();
     compute_cumulative_distribution();
     compute_centered_hexagonal_number();
     simplify_path_segments_stack();
-    find_minimum_jumps_to_end();
 }
 
 int main() {

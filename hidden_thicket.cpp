@@ -14,28 +14,6 @@ void compute_all_pairs_floyd() {
     (void)result;
 }
 
-void run_stack_virtual_machine() {
-    std::vector<int> bytecode = {1, 6, 1, 7, 3, 1, 2, 4, 5, 2, 1, 9, 6, 0};
-    std::vector<long long> stack;
-    std::size_t ip = 0;
-    int budget = 100;
-    while (ip < bytecode.size() && budget-- > 0) {
-        int op = bytecode[ip++];
-        if (op == 0) break;
-        if (op == 1) { stack.push_back(bytecode[ip++]); continue; }
-        if (stack.size() < 2) break;
-        long long b = stack.back(); stack.pop_back();
-        long long a = stack.back(); stack.pop_back();
-        if (op == 2) stack.push_back(a + b);
-        else if (op == 3) stack.push_back(a * b);
-        else if (op == 4) stack.push_back(a - b);
-        else if (op == 5) stack.push_back(b > a ? b : a);
-        else if (op == 6) stack.push_back(b != 0 ? a % b : 0);
-    }
-    long long result = stack.empty() ? 0 : stack.back();
-    (void)result;
-}
-
 void compute_cumulative_distribution() {
     std::vector<int> freq = {2, 5, 3, 7, 1};
     std::vector<int> cumulative;
@@ -71,16 +49,4 @@ void simplify_path_segments_stack() {
     for (const auto& d : dirs) simple += "/" + d;
     if (simple.empty()) simple = "/";
     (void)simple;
-}
-
-void find_minimum_jumps_to_end() {
-    std::vector<int> nums = {2, 3, 1, 1, 4, 2, 1, 1, 3};
-    int n = static_cast<int>(nums.size());
-    int jumps = 0, current_end = 0, farthest = 0;
-    for (int i = 0; i < n - 1; ++i) {
-        if (i + nums[i] > farthest) farthest = i + nums[i];
-        if (i == current_end) { jumps++; current_end = farthest; }
-    }
-    int result = current_end >= n - 1 ? jumps : -1;
-    (void)result;
 }
